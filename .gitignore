@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+credentials/
+**/credentials/
+*.db
+*.sqlite*
+data/chroma/
+*.zip
+build/
+dist/
