@@ -1,17 +1,65 @@
 # Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments and tooling
 .venv/
 venv/
+env/
+ENV/
+.uv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage*
+htmlcov/
+.hypothesis/
+
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
 credentials/
 **/credentials/
-*.db
-*.sqlite*
+token.json
+**/token.json
+*.pem
+*.key
+*.crt
+*.p12
+*.secret
+
+# Generated/local application data
 data/chroma/
+**/data/chroma/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Archives and build artifacts
 *.zip
-build/
-dist/
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Backup location for nested repository metadata
+.git.nested-backup/
