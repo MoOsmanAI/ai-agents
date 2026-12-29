@@ -52,6 +52,3 @@ uv run streamlit run app.py
 
 For clinic setup and tests, see [its README](clinic-reception-agent/README.md). It notes that `pytest` needs to be installed separately.
 
-## A note on security
-
-Keep real credentials, tokens and personal data out of Git. The shipping mock's key is a demo value for local use, not production security. Rotate any credentials that may have been exposed.
