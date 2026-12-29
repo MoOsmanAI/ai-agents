@@ -1,63 +1,57 @@
 # Pydantic AI Agents
 
-A collection of three Python projects demonstrating structured AI agents, local models, tool calling, retrieval, and API integrations with Pydantic AI.
+Three Python projects exploring what you can build with Pydantic AI, from a clinic receptionist to delivery operations and a nutrition assistant.
 
 ## Projects
 
-### `clinic-reception-agent`
+### [Clinic reception agent](clinic-reception-agent/)
 
-A clinic receptionist agent backed by Ollama. It searches clinic knowledge files, checks availability, creates and manages Google Calendar appointments, and can be connected to Telegram. ChromaDB stores the local retrieval index.
+An Ollama-powered receptionist that searches clinic information, checks availability and manages Google Calendar appointments. It uses ChromaDB for retrieval and can also connect to Telegram.
 
-### `delivery-company`
+### [Delivery company](delivery-company/)
 
-An operations assistant for a delivery company. It includes a FastAPI shipping API mock with JSON-backed demo data and a Pydantic AI agent/Streamlit interface for shipment operations, reporting, returns, payments, and branch performance.
+A delivery operations assistant with a Streamlit interface and a FastAPI shipping mock. It covers shipments, reports, returns, payments and branch performance.
 
-### `pydantic-ai-first-agent`
+### [Nutrition assistant](pydantic-ai-first-agent/)
 
-A minimal nutrition assistant using Pydantic AI and Groq that turns ingredient lists into structured meal summaries and nutrition guidance.
+A small agent that uses Pydantic AI and Groq to turn ingredients into structured meal summaries and nutrition guidance.
 
-## Requirements
+## Getting started
 
-- Python 3.13+ for the individual agent projects; `delivery-company` currently declares Python 3.14+.
-- [uv](https://docs.astral.sh/uv/) is recommended.
-- Ollama and configured local models for the clinic and delivery agents.
-- API credentials only in local `.env` files. Never commit real credentials.
+The projects are separate, so set up the one you want to run from its own directory. You'll need Python 3.13+ (the delivery-company root declares 3.14+), [uv](https://docs.astral.sh/uv/), and configured local Ollama models for the clinic and delivery agents.
 
-## Installation
+Run `uv sync` in the relevant project directory. Where an `.env.example` exists, copy it to `.env` and fill in the placeholders locally. The clinic project also needs Google OAuth files in its ignored `credentials/` directory.
 
-Each project is independently packaged. From its directory:
+Clinic-specific knowledge and delivery mock data aren't included in this repository; provide your own local data before using those features.
 
-```powershell
-uv sync
-Copy-Item .env.example .env
-```
+## Running examples
 
-Fill placeholders in `.env` locally. The clinic project also requires Google OAuth files in its ignored `credentials/` directory.
+From the repository root, start the nutrition agent:
 
-## Usage
-
-```powershell
-# Nutrition agent
+```sh
 cd pydantic-ai-first-agent
+uv sync
 uv run python main.py
-
-# Delivery Streamlit interface
-cd ..\delivery-company\delivery-company-agent
-uv run streamlit run app.py
-
-# Shipping API mock (in another terminal)
-cd ..\shipping-api-mock
-uv run uvicorn main:app --reload
-
-# Clinic tests
-cd ..\..\clinic-reception-agent
-uv run pytest
 ```
 
-## Security
+To try delivery, start the API mock first:
 
-Secrets, OAuth credentials, tokens, virtual environments, generated ChromaDB data, archives, caches, and logs are excluded by `.gitignore`. The repository contains only `.env.example` placeholders. Rotate any credentials that may previously have been exposed.
+```sh
+cd delivery-company/shipping-api-mock
+uv sync
+uv run uvicorn main:app --reload
+```
 
-## Notes
+In a second terminal, again from the repository root:
 
-Existing source code and dependency declarations are preserved. The original ZIP is excluded because it contains a virtual environment and secret-bearing files. Nested Git metadata is kept separately when preparing the monorepo so source files remain available without publishing nested repositories as gitlinks.
+```sh
+cd delivery-company/delivery-company-agent
+uv sync
+uv run streamlit run app.py
+```
+
+For clinic setup and tests, see [its README](clinic-reception-agent/README.md). It notes that `pytest` needs to be installed separately.
+
+## A note on security
+
+Keep real credentials, tokens and personal data out of Git. The shipping mock's key is a demo value for local use, not production security. Rotate any credentials that may have been exposed.
